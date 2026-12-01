@@ -70,6 +70,17 @@ const vitepressConfig = defineConfigWithTheme<FxThemeConfig>({
   },
 });
 
+// 文章推荐用「文件夹 + index.md + 图片」结构整理资源。
+// vitepress-sidebar 默认会把「只有 index.md 的文件夹」当成空目录并隐藏，
+// 因此需要打开 useFolder*FromIndexFile，让文件夹本身可点进 index.md。
+const sidebarCommon = {
+  useTitleFromFrontmatter: true,
+  useTitleFromFileHeading: true,
+  useFolderTitleFromIndexFile: true,
+  useFolderLinkFromIndexFile: true,
+  collapsed: true,
+} as const;
+
 export default withSidebar(
   vitepressConfig,
   [
@@ -77,21 +88,21 @@ export default withSidebar(
       documentRootPath: '/docs/research',
       scanStartPath: 'flutter',
       resolvePath: '/research/flutter/',
-      useTitleFromFileHeading: true,
-      collapsed: true,
+      ...sidebarCommon,
     },
     {
       documentRootPath: '/docs/research',
       scanStartPath: 'react-native',
       resolvePath: '/research/react-native/',
-      useTitleFromFileHeading: true,
-      collapsed: true,
+      ...sidebarCommon,
     },
     {
       documentRootPath: '/docs/research',
       scanStartPath: 'algorithm',
       resolvePath: '/research/algorithm/',
       useTitleFromFrontmatter: true,
+      useFolderTitleFromIndexFile: true,
+      useFolderLinkFromIndexFile: true,
       collapsed: true,
     },
 
@@ -99,8 +110,7 @@ export default withSidebar(
     //   documentRootPath: '/docs/research',
     //   scanStartPath: 'swift',
     //   resolvePath: '/research/swift/',
-    //   useTitleFromFrontmatter: true,
-    //   collapsed: true,
+    //   ...sidebarCommon,
     // },
     {
       documentRootPath: '/docs/research',
@@ -108,6 +118,8 @@ export default withSidebar(
       resolvePath: '/research/blogs/',
       useTitleFromFrontmatter: true,
       useTitleFromFileHeading: true,
+      useFolderTitleFromIndexFile: true,
+      useFolderLinkFromIndexFile: true,
       collapsed: false,
     },
   ]

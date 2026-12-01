@@ -1,4 +1,5 @@
 ---
+title: Flutter Bugs
 outline: deep
 ---
 
