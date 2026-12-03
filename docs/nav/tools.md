@@ -71,6 +71,18 @@ hs.hotkey.bind({"alt"}, "d", function() focusOrLaunch("com.apple.Dictionary") en
 osascript -e 'id of app "Google Chrome"'
 ```
 
+## 📸 截图工具
+
+### Snipaste
+
+截图后将图片贴在桌面上（置顶显示），适合对照参考、取色、标注；支持矩形/自由选区、马赛克、文字标注等。默认快捷键：截屏 `F1`，贴图 `F3`（可在偏好设置中修改）。
+
+- 官网：[snipaste.com](https://www.snipaste.com/)
+- 下载：[各平台安装包](https://www.snipaste.com/download.html)
+- 安装：`brew install --cask snipaste`
+
+首次使用截屏/贴图时，需在「系统设置 → 隐私与安全性 → 屏幕录制」中授权 Snipaste。
+
 ## 🛠️ 其他实用工具
 
 > 待补充：局域网文件传输等实用小工具。
